@@ -50,7 +50,7 @@ norm_dist_plot <- function(df, vars) {
            density = dnorm(.data$grid, mean(.data$value), sd(.data$value))) %>%
     # Plot histogram and density on density scale - need to try and fix if possible
     ggplot(aes(.data$value)) +
-    geom_histogram(aes(y = .data$..density..), bins = 20) +
+    geom_histogram(aes(y = after_stat(.data$density)), bins = 20) +
     geom_line(aes(.data$grid, .data$density), col = "red") +
     facet_wrap(~ .data$facet, scales = "free") +
     theme_minimal()
